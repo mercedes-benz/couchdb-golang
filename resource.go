@@ -5,12 +5,14 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/ioutil"
 	"net/http"
 	"net/url"
 	"path"
 	"strings"
+	"time"
 )
 
 var (
@@ -245,6 +247,7 @@ func request(method string, u *url.URL, header http.Header, body io.Reader, para
 	updateHeader(&req.Header, &header)
 	updateHeader(&req.Header, cookieAuthHeader)
 
+	start := time.Now()
 	rsp, err := httpClient.Do(req)
 	if err != nil {
 		return nil, nil, err
@@ -254,6 +257,7 @@ func request(method string, u *url.URL, header http.Header, body io.Reader, para
 	if err != nil {
 		return nil, nil, err
 	}
+	fmt.Printf("req: %s\n", time.Since(start))
 
 	return rsp.Header, data, checkHTTPStatusError(rsp.StatusCode)
 }

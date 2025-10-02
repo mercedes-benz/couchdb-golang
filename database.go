@@ -16,6 +16,7 @@ import (
 	"reflect"
 	"strconv"
 	"strings"
+	"time"
 )
 
 const (
@@ -753,7 +754,10 @@ func (d *Database) QueryJSON(query string) ([]map[string]interface{}, error) {
 	if err != nil {
 		return nil, err
 	}
-	return d.queryJSON(queryMap)
+	start := time.Now()
+	r, err := d.queryJSON(queryMap)
+	fmt.Printf("queryJSON: %s\n", time.Since(start))
+	return r, err
 }
 
 func (d *Database) queryJSON(queryMap map[string]interface{}) ([]map[string]interface{}, error) {
